@@ -4,6 +4,7 @@ import GameBoard from './components/GameBoard'
 import { shuffleArray } from './utils/shuffle'
 import Header from './components/Header'
 import DifficultySelector from './components/DifficultySelector'
+import GameOverModal from './components/GameOverModal'
 
 function App() {
 
@@ -126,14 +127,29 @@ function App() {
   setStatus('playing');
 }
 
+  function handlePlayAgain() {
+    setClickedIds([]);
+    setStatus('playing');
+    setCards((prevCards) => shuffleArray(prevCards));
+    setShuffleTick((prev) => prev + 1);
+  }
+
+
   
   console.log(cards)
   return (
     <>
       <div>
         <h1>Memory Card Game</h1>
-        <Header currentScore={currentScore} bestScore={bestScore}/>
+        <Header currentScore={currentScore} bestScore={bestScore} totalCards={cards.length}/>
         <DifficultySelector difficulty={difficulty} onSelectDifficulty={handleDifficultyChange} disabled={isLoading}/>
+        {status === 'gameover' && (
+      <GameOverModal
+        currentScore={currentScore}
+        bestScore={bestScore}
+        onPlayAgain={handlePlayAgain}
+      />
+      )}
         {
           !isLoading && !error &&
 
