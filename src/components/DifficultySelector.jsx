@@ -13,7 +13,7 @@ function DifficultySelector({ difficulty, onSelectDifficulty, disabled = false }
           <button
             key={id}
             type="button"
-            className={`difficulty-btn ${isActive ? 'active' : ''}`}
+            className={`diff-btn ${isActive ? 'active' : ''}`}
             aria-pressed={isActive}
             disabled={disabled}
             onClick={() => onSelectDifficulty(id)}

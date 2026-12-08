@@ -6,6 +6,7 @@ import Header from './components/Header'
 import DifficultySelector from './components/DifficultySelector'
 import GameOverModal from './components/GameOverModal'
 import WinModal from './components/WinModal'
+import LoadingSpinner from './components/LoadingSpinner'
 
 function App() {
 
@@ -141,7 +142,6 @@ function App() {
   return (
     <>
       <div>
-        <h1>Memory Card Game</h1>
         <Header currentScore={currentScore} bestScore={bestScore} totalCards={cards.length}/>
         <DifficultySelector difficulty={difficulty} onSelectDifficulty={handleDifficultyChange} disabled={isLoading}/>
         {status === 'gameover' && (
@@ -158,6 +158,21 @@ function App() {
           currentScore={currentScore}
           bestScore={bestScore}
           onPlayAgain={handlePlayAgain}
+        />
+      )}
+      {isLoading && <LoadingSpinner label="Fetching Pokémon..." />}
+
+      {!isLoading && error && (
+        <div className="error-state">
+          <p>{error}</p>
+        </div>
+      )}
+
+      {!isLoading && !error && (
+        <GameBoard
+          cards={cards}
+          onCardClick={handleCardClick}
+          shuffleTick={shuffleTick}
         />
       )}
         {
