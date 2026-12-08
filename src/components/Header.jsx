@@ -10,13 +10,13 @@ function Header({ currentScore, bestScore, totalCards }) {
 
       <div className="scores">
         <div className="score-box">
-          <span>Score</span>
+          <span>Score:</span>
           <strong>
             {currentScore} / {totalCards}
           </strong>
         </div>
         <div className="score-box">
-          <span>Best Score</span>
+          <span>Best Score:</span>
           <strong>{bestScore}</strong>
         </div>
       </div>

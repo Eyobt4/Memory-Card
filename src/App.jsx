@@ -13,21 +13,28 @@ function App() {
   const [cards, setCards] = useState([]);
   const [clickedIds, setClickedIds] = useState([]);
   const [status, setStatus] = useState('playing');
-  const [bestScore, setBestScore] = useState();
+  const [bestScore, setBestScore] = useState(() => {
+  const saved = localStorage.getItem('memory-card-best-score');
+  const parsed = Number(saved);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+});
 
   function pickUniqueRandomIds(count, maxId = 151) {
   const pool = Array.from({ length: maxId }, (_, idx) => idx + 1);
   return shuffleArray(pool).slice(0, count);
 }
-const DIFFICULTY_COUNTS = {
-  easy: 8,
-  medium: 12,
-  hard: 20,
-};
-  
-const cardCount = DIFFICULTY_COUNTS[difficulty];
-const currentScore = clickedIds.length;
+  const DIFFICULTY_COUNTS = {
+    easy: 8,
+    medium: 12,
+    hard: 20,
+  };
+    
+  const cardCount = DIFFICULTY_COUNTS[difficulty];
+  const currentScore = clickedIds.length;
 
+  useEffect(() => {
+  localStorage.setItem('memory-card-best-score', String(bestScore));
+  }, [bestScore]);
 
   useEffect(()=>{
     let ignore = false;
@@ -111,9 +118,6 @@ const currentScore = clickedIds.length;
     }
   }
 
-  useEffect(() => {
-  localStorage.setItem('memory-card-best-score', String(bestScore));
-}, [bestScore]);
   
   console.log(cards)
   return (
