@@ -11,6 +11,9 @@ function App() {
   const [shuffleTick, setShuffleTick] = useState(0);
   const [difficulty, setDifficulty] = useState('easy');
   const [cards, setCards] = useState([]);
+  const [clickedIds, setClickedIds] = useState([]);
+  const [status, setStatus] = useState('playing');
+  const [bestScore, setBestScore] = useState();
 
   function pickUniqueRandomIds(count, maxId = 151) {
   const pool = Array.from({ length: maxId }, (_, idx) => idx + 1);
@@ -22,8 +25,8 @@ const DIFFICULTY_COUNTS = {
   hard: 20,
 };
   
-
 const cardCount = DIFFICULTY_COUNTS[difficulty];
+const currentScore = clickedIds.length;
 
 
   useEffect(()=>{
@@ -84,18 +87,45 @@ const cardCount = DIFFICULTY_COUNTS[difficulty];
     };
     
   },[cardCount])
+
+  function handleCardClick(id) {
+    if (status !== 'playing' || isLoading) return;
+
+    if (clickedIds.includes(id)) {
+      setStatus('gameover');
+      return;
+    }
+
+    const nextClicked = [...clickedIds, id];
+    setClickedIds(nextClicked);
+
+    if (nextClicked.length > bestScore) {
+      setBestScore(nextClicked.length);
+    }
+
+    setCards((prevCards) => shuffleArray(prevCards));
+    setShuffleTick((prev) => prev + 1);
+
+    if (nextClicked.length === cards.length) {
+      setStatus('win');
+    }
+  }
+
+  useEffect(() => {
+  localStorage.setItem('memory-card-best-score', String(bestScore));
+}, [bestScore]);
   
   console.log(cards)
   return (
     <>
       <div>
         <h1>Memory Card Game</h1>
+        <Header currentScore={currentScore} bestScore={bestScore}/>
         {
           !isLoading && !error &&
 
-        <GameBoard cards={cards}/>
+        <GameBoard cards={cards} onCardClick={handleCardClick}/>
         }
-        <Header/>
 
       </div>
     </>
