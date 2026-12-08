@@ -5,6 +5,7 @@ import { shuffleArray } from './utils/shuffle'
 import Header from './components/Header'
 import DifficultySelector from './components/DifficultySelector'
 import GameOverModal from './components/GameOverModal'
+import WinModal from './components/WinModal'
 
 function App() {
 
@@ -149,6 +150,15 @@ function App() {
         bestScore={bestScore}
         onPlayAgain={handlePlayAgain}
       />
+      
+      )}
+
+      {status === 'win' && (
+        <WinModal
+          currentScore={currentScore}
+          bestScore={bestScore}
+          onPlayAgain={handlePlayAgain}
+        />
       )}
         {
           !isLoading && !error &&
