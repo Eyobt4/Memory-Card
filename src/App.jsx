@@ -3,6 +3,7 @@ import './App.css'
 import GameBoard from './components/GameBoard'
 import { shuffleArray } from './utils/shuffle'
 import Header from './components/Header'
+import DifficultySelector from './components/DifficultySelector'
 
 function App() {
 
@@ -118,6 +119,13 @@ function App() {
     }
   }
 
+  function handleDifficultyChange(nextDifficulty) {
+  if (nextDifficulty === difficulty) return;
+  setDifficulty(nextDifficulty);
+  setClickedIds([]);
+  setStatus('playing');
+}
+
   
   console.log(cards)
   return (
@@ -125,6 +133,7 @@ function App() {
       <div>
         <h1>Memory Card Game</h1>
         <Header currentScore={currentScore} bestScore={bestScore}/>
+        <DifficultySelector difficulty={difficulty} onSelectDifficulty={handleDifficultyChange} disabled={isLoading}/>
         {
           !isLoading && !error &&
 
