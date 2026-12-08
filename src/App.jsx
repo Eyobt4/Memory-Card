@@ -175,11 +175,6 @@ function App() {
           shuffleTick={shuffleTick}
         />
       )}
-        {
-          !isLoading && !error &&
-
-        <GameBoard cards={cards} onCardClick={handleCardClick}/>
-        }
 
       </div>
     </>
