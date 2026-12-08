@@ -1,11 +1,18 @@
+import GameCard from "./GameCard";
 
 
-function GameBoard() {
+function GameBoard({ cards = [] }) {
   return (
-    <div>
-      
-    </div>
-  )
+    <main className="game-board" aria-label="Memory cards">
+      {cards.map((card) => (
+        <GameCard
+          key={card.id}
+          card={card}
+          
+        />
+))}
+    </main>
+  );
 }
 
 export default GameBoard

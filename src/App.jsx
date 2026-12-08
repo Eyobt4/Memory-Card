@@ -1,5 +1,4 @@
 import { useState,useEffect } from 'react'
-import axios from 'axios'
 import './App.css'
 import GameBoard from './components/GameBoard'
 import { shuffleArray } from './utils/shuffle'
@@ -11,7 +10,7 @@ function App() {
   const [error, setError] = useState(null);
   const [shuffleTick, setShuffleTick] = useState(0);
   const [difficulty, setDifficulty] = useState('easy');
-  const [cards, setCards] = useState('easy');
+  const [cards, setCards] = useState([]);
 
   function pickUniqueRandomIds(count, maxId = 151) {
   const pool = Array.from({ length: maxId }, (_, idx) => idx + 1);
@@ -22,7 +21,9 @@ const DIFFICULTY_COUNTS = {
   medium: 12,
   hard: 20,
 };
-  const cardCount = DIFFICULTY_COUNTS[difficulty];
+  
+
+const cardCount = DIFFICULTY_COUNTS[difficulty];
 
 
   useEffect(()=>{
@@ -82,15 +83,20 @@ const DIFFICULTY_COUNTS = {
       controller.abort();
     };
     
-  },[])
+  },[cardCount])
   
   console.log(cards)
   return (
     <>
       <div>
         <h1>Memory Card Game</h1>
+        {
+          !isLoading && !error &&
+
+        <GameBoard cards={cards}/>
+        }
         <Header/>
-        <GameBoard/>
+
       </div>
     </>
   )
