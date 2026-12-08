@@ -1,5 +1,5 @@
 import { useState,useEffect } from 'react'
-import './App.css'
+import './styles/App.css'
 import GameBoard from './components/GameBoard'
 import { shuffleArray } from './utils/shuffle'
 import Header from './components/Header'
